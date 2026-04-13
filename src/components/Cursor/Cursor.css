@@ -1,0 +1,50 @@
+/* Cursor styles are already in index.css as .cursor-dot and .cursor-ring */
+/* Extra states handled here */
+
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  mix-blend-mode: normal;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--accent-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+  opacity: 0.6;
+}
+
+/* Hover state — ring expands, dot shrinks */
+.cursor-dot--hover {
+  width: 5px;
+  height: 5px;
+  background: var(--accent-secondary);
+}
+
+.cursor-ring--hover {
+  width: 52px;
+  height: 52px;
+  border-color: var(--accent-secondary);
+  opacity: 0.4;
+}
+
+/* Hide on touch */
+@media (hover: none) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
